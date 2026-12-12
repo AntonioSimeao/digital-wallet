@@ -274,3 +274,21 @@ Bloqueio: aparece por cima de qualquer tela ao abrir ou voltar para o app
 
 - **Verificação essencial, só com testes unitários:** não cobre as telas nem a comunicação com a API.
 - **Verificação completa, com screenshots, cobertura mínima e emulador no CI:** deixa o CI lento e aumenta a manutenção.
+
+## 7. Build
+
+**Data:** 2026-12-12
+
+**Escolha:** versões no version catalog, configuração comum em convention plugins no `build-logic` e Detekt 2.0.0-alpha.8.
+
+- `applicationId`: `com.antoniosimeao.digitalwallet`.
+- `minSdk` 30, `targetSdk` 37 e `compileSdk` 37.2, exigido pela versão atual do Compose.
+- O Detekt é aplicado uma vez, na raiz, e analisa todos os arquivos Kotlin, inclusive os novos módulos e o `build-logic`.
+- A versão alpha do Detekt fica fixada no catálogo e é trocada pela estável quando ela sair.
+
+**Motivo:** cada configuração fica em um só lugar, e o Detekt 2 acompanha as versões atuais do Android Gradle Plugin e do Kotlin.
+
+**Descartado:**
+
+- **Detekt 1.23.8:** é a última estável, mas é anterior ao Android Gradle Plugin 9.
+- **Detekt aplicado módulo a módulo:** um módulo novo poderia ficar sem análise por esquecimento.
