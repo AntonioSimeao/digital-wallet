@@ -1,0 +1,9 @@
+naming:
+  FunctionNaming:
+    ignoreAnnotated:
+      - 'Composable'
+
+ktlint:
+  code_style: android_studio
+  FunctionNaming:
+    active: false

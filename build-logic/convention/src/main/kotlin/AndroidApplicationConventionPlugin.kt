@@ -8,16 +8,18 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) = with(target) {
         pluginManager.apply("com.android.application")
 
+        val libs = versionCatalog()
+
         extensions.configure<ApplicationExtension> {
             compileSdk {
-                version = release(37) {
-                    minorApiLevel = 2
+                version = release(libs.intVersion("compileSdk")) {
+                    minorApiLevel = libs.intVersion("compileSdkMinor")
                 }
             }
 
             defaultConfig {
-                minSdk = 30
-                targetSdk = 37
+                minSdk = libs.intVersion("minSdk")
+                targetSdk = libs.intVersion("targetSdk")
             }
 
             compileOptions {
